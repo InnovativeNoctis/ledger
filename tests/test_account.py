@@ -55,7 +55,7 @@ def test_account_rejects_negative_balance() -> None:
 def test_new_accounts_do_not_share_transactions() -> None:
     alice = Account("Alice", Decimal("50"), id=1)
     bob = Account("Bob", Decimal("0"), id=2)
-    alice.transactions.append(Transaction("Alice", "Bob", Decimal("20")))
+    alice.transactions.append(Transaction(5698, 5896, Decimal("20")))
     assert bob.transactions == []
 
 
@@ -64,7 +64,7 @@ def test_spend_adds_transaction_to_source_only() -> None:
     bob = Account("Bob", Decimal("20"), id=2)
     alice.spend(bob, Decimal("20"))
     assert bob.transactions == []
-    assert alice.transactions == [Transaction("Alice", "Bob", Decimal("20"))]
+    assert alice.transactions == [Transaction(1, 2, Decimal("20"))]
 
 
 # --- Spending: success ------------------------------------------------------
@@ -89,7 +89,7 @@ def test_spend_moves_money_and_adds_one_transaction() -> None:
     destination = Account(name="Bob", balance=Decimal("0"), id=2)
     source.spend(destination, Decimal("30"))
     assert source.transactions == [
-        Transaction(source="Alice", destination="Bob", amount=Decimal("30"))
+        Transaction(source_id=1, destination_id=2, amount=Decimal("30"))
     ]
     assert source.balance == Decimal("20")
     assert destination.balance == Decimal("30")
@@ -100,7 +100,7 @@ def test_spend_accepts_accounts_with_the_same_name() -> None:
     destination = Account(name="Alice", balance=Decimal("22"), id=2)
     source.spend(destination, Decimal("10"))
     assert source.transactions == [
-        Transaction(source.name, destination.name, Decimal("10"))
+        Transaction(source_id=1, destination_id=2, amount=Decimal("10"))
     ]
     assert source.balance == Decimal("20")
     assert destination.balance == Decimal("32")
