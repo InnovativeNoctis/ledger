@@ -38,7 +38,7 @@ class Account:
             raise ValueError("The spending amount can't be greater than balance.")
 
         transaction = Transaction(
-            source=self.name, destination=destination.name, amount=amount
+            source_id=self.id, destination_id=destination.id, amount=amount
         )
 
         self.balance -= amount
